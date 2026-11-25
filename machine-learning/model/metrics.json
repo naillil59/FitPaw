@@ -1,0 +1,22 @@
+{
+ "naive": {
+  "exercise top-k precision (masked)": 0.30972230434417725,
+  "exercise top-k precision (unmasked)": 0.2898559868335724,
+  "unmasked picks user can't do": 0.061556171625852585,
+  "days/week accuracy": 0.381201044386423,
+  "days/week MAE (days)": 0.7349869451697127,
+  "weekly sets/muscle MAE": 2.8652970790863037,
+  "session minutes MAE": 9.295394897460938,
+  "completion prob MAE": 0.08897826075553894
+ },
+ "neural_net": {
+  "exercise top-k precision (masked)": 0.3717796802520752,
+  "exercise top-k precision (unmasked)": 0.3656385838985443,
+  "unmasked picks user can't do": 0.017305860295891762,
+  "days/week accuracy": 0.695822454308094,
+  "days/week MAE (days)": 0.33159268929503916,
+  "weekly sets/muscle MAE": 1.767191607818172,
+  "session minutes MAE": 4.231637477874756,
+  "completion prob MAE": 0.0728212296962738
+ }
+}

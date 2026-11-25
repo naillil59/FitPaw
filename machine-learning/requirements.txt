@@ -1,0 +1,6 @@
+numpy
+scikit-learn
+torch
+fastapi
+pydantic>=2
+uvicorn
