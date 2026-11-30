@@ -1,0 +1,8 @@
+export const SPACE = { xs: 4, s: 8, m: 16, l: 24, xl: 32, xxl: 48 };
+export const RADIUS = { s: 8, m: 12, l: 20 };
+export const BORDER = { thin: 1, thick: 2 };
+export const ICON = { s: 20, m: 24 };
+
+export const CONTROL_HEIGHT = 48; // inputs, buttons, social buttons
+export const CARD_WIDTH = 340;
+export const LOGO = { width: 300, height: 100 };
