@@ -1,5 +1,6 @@
 import { Platform, View, useWindowDimensions } from "react-native";
 import { ReactNode, createContext, useContext } from "react";
+import { OverlayProvider } from "./OverlayHost";
 
 const DESIGN_W = 390; // Figma frame width
 
@@ -30,7 +31,9 @@ export default function PhoneFrame({ children }: { children: ReactNode }) {
     const scale = clamp(width / DESIGN_W, MIN_SCALE, MAX_SCALE);
     return (
       <ScaleContext.Provider value={scale}>
-        <View className="flex-1 bg-ivory">{children}</View>
+        <View className="flex-1 bg-ivory">
+          <OverlayProvider>{children}</OverlayProvider>
+        </View>
       </ScaleContext.Provider>
     );
   }
@@ -46,7 +49,7 @@ export default function PhoneFrame({ children }: { children: ReactNode }) {
           className="overflow-hidden bg-ivory"
           style={{ width: frameW, height: frameH }}
         >
-          {children}
+          <OverlayProvider>{children}</OverlayProvider>
         </View>
       </View>
     </ScaleContext.Provider>

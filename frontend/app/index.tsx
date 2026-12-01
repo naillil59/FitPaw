@@ -23,7 +23,7 @@ export default function Start() {
         />
 
         <Pressable
-          onPress={() => router.push("/login")}
+          onPress={() => router.push("/sign-up")}
           style={{ width: s(240), paddingVertical: s(SPACE.s), marginTop: s(SPACE.l) }}
           className="items-center rounded-full bg-mint-dark active:opacity-80"
         >

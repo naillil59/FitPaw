@@ -4,14 +4,17 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import AppText from "../components/AppText";
 import AppInput from "../components/AppInput";
 import { useScale } from "../components/PhoneFrame";
-import { BORDER, CARD_WIDTH, CONTROL_HEIGHT, ICON, RADIUS, SPACE, LOGO } from "../constants/layout";
+import { BORDER, CARD_WIDTH, CONTROL_HEIGHT, ICON, RADIUS, SPACE, LOGO, PRIMARY_BUTTON_WIDTH } from "../constants/layout";
 import { supabase } from "../lib/supabase";
+import SocialButton from "../components/SocialButton";
+import BackButton from "../components/BackButton";
+import { useRouter } from "expo-router";
 
-const PRIMARY_BUTTON_WIDTH = 230;
-const SOCIAL_BUTTON_WIDTH = 300;
 
 export default function Login() {
   const s = useScale();
+  const router = useRouter();
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
@@ -33,7 +36,11 @@ export default function Login() {
         password,
       });
 
-      setMessage(error ? error.message : "Signed in successfully.");
+      if (error) {
+        setMessage(error.message);
+      } else {
+        router.replace("/home");
+      }
     } catch {
       setMessage("Could not reach Supabase. Try again.");
     } finally {
@@ -42,7 +49,8 @@ export default function Login() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-ivory">
+    <View className="flex-1 bg-ivory">
+    <SafeAreaView className="flex-1">
       <KeyboardAvoidingView
         className="flex-1"
         behavior={Platform.OS === "ios" ? "padding" : undefined}
@@ -135,31 +143,9 @@ export default function Login() {
           <SocialButton label="Sign in with Google" icon={require("../assets/images/google.png")} />
           <SocialButton label="Sign in with Apple" icon={require("../assets/images/apple.png")} />
         </ScrollView>
-      </KeyboardAvoidingView>
+        </KeyboardAvoidingView>
     </SafeAreaView>
-  );
-}
-
-function SocialButton({ label, icon }: { label: string; icon: number }) {
-  const s = useScale();
-  return (
-    <Pressable
-      onPress={() => { }}
-      className="flex-row items-center justify-center border-stone-light bg-white active:opacity-80"
-      style={{
-        width: s(SOCIAL_BUTTON_WIDTH),
-        height: s(CONTROL_HEIGHT),
-        borderWidth: BORDER.thin,
-        borderRadius: s(RADIUS.s),
-        marginBottom: s(SPACE.m),
-      }}
-    >
-      <Image
-        source={icon}
-        resizeMode="contain"
-        style={{ width: s(ICON.m), height: s(ICON.m), marginRight: s(SPACE.s) }}
-      />
-      <AppText className="text-small text-black">{label}</AppText>
-    </Pressable>
+    <BackButton />
+  </View>
   );
 }

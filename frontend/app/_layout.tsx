@@ -8,6 +8,8 @@ import {
   Nunito_700Bold
 } from "@expo-google-fonts/nunito";
 import PhoneFrame from "../components/PhoneFrame";
+import { OnboardingProvider } from "../components/OnboardingContext";
+
 
 SplashScreen.preventAutoHideAsync();
 
@@ -25,7 +27,9 @@ export default function RootLayout() {
 
   return (
     <PhoneFrame>
-      <Stack screenOptions={{ headerShown: false }} />
+      <OnboardingProvider>
+        <Stack screenOptions={{ headerShown: false }} />
+      </OnboardingProvider>
     </PhoneFrame>
   );
 }
