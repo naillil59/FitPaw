@@ -1,0 +1,53 @@
+id,name,movement,muscle_group,equipment,difficulty
+bodyweight_squat,Bodyweight Squat,squat,legs,bodyweight,beginner
+goblet_squat,Goblet Squat,squat,legs,dumbbell,beginner
+barbell_back_squat,Barbell Back Squat,squat,legs,barbell,intermediate
+leg_press,Leg Press,squat,legs,machine,beginner
+split_squat,Split Squat,single_leg,legs,bodyweight,beginner
+dumbbell_reverse_lunge,Dumbbell Reverse Lunge,single_leg,legs,dumbbell,beginner
+walking_lunge,Walking Lunge,single_leg,legs,bodyweight,beginner
+step_up,Step-Up,single_leg,legs,bench,beginner
+bulgarian_split_squat,Bulgarian Split Squat,single_leg,legs,bench,intermediate
+bodyweight_hip_hinge,Bodyweight Hip Hinge,hinge,glutes_hamstrings,bodyweight,beginner
+glute_bridge,Glute Bridge,hinge,glutes_hamstrings,bodyweight,beginner
+dumbbell_rdl,Dumbbell Romanian Deadlift,hinge,glutes_hamstrings,dumbbell,beginner
+barbell_rdl,Barbell Romanian Deadlift,hinge,glutes_hamstrings,barbell,intermediate
+hip_thrust_machine,Hip Thrust Machine,hinge,glutes_hamstrings,machine,beginner
+push_up,Push-Up,horizontal_push,chest,bodyweight,beginner
+wall_push_up,Wall Push-Up,horizontal_push,chest,bodyweight,beginner
+dumbbell_floor_press,Dumbbell Floor Press,horizontal_push,chest,dumbbell,beginner
+dumbbell_bench_press,Dumbbell Bench Press,horizontal_push,chest,dumbbell+bench,beginner
+barbell_bench_press,Barbell Bench Press,horizontal_push,chest,barbell+bench,intermediate
+chest_press_machine,Machine Chest Press,horizontal_push,chest,machine,beginner
+incline_dumbbell_press,Incline Dumbbell Press,horizontal_push,chest,dumbbell+bench,intermediate
+prone_w_raise,Prone W Raise,horizontal_pull,back,bodyweight,beginner
+prone_reverse_fly,Prone Reverse Fly,horizontal_pull,back,bodyweight,beginner
+dumbbell_row,Single-Arm Dumbbell Row,horizontal_pull,back,dumbbell,beginner
+chest_supported_row,Chest-Supported Dumbbell Row,horizontal_pull,back,dumbbell+bench,intermediate
+seated_cable_row,Seated Cable Row,horizontal_pull,back,cable,beginner
+machine_row,Machine Row,horizontal_pull,back,machine,beginner
+barbell_row,Barbell Bent-Over Row,horizontal_pull,back,barbell,intermediate
+lat_pulldown,Lat Pulldown,vertical_pull,back,cable,beginner
+assisted_pull_up,Assisted Pull-Up Machine,vertical_pull,back,machine,beginner
+pull_up,Pull-Up,vertical_pull,back,pullup_bar,intermediate
+bodyweight_pike_pushup,Pike Push-Up,vertical_push,shoulders,bodyweight,intermediate
+wall_press,Wall Shoulder Press,vertical_push,shoulders,bodyweight,beginner
+dumbbell_shoulder_press,Dumbbell Shoulder Press,vertical_push,shoulders,dumbbell,beginner
+machine_shoulder_press,Machine Shoulder Press,vertical_push,shoulders,machine,beginner
+barbell_overhead_press,Barbell Overhead Press,vertical_push,shoulders,barbell,intermediate
+dumbbell_curl,Dumbbell Biceps Curl,biceps,biceps,dumbbell,beginner
+hammer_curl,Hammer Curl,biceps,biceps,dumbbell,beginner
+cable_curl,Cable Curl,biceps,biceps,cable,beginner
+isometric_towel_curl,Isometric Towel Curl,biceps,biceps,bodyweight,beginner
+triceps_pushdown,Triceps Pushdown,triceps,triceps,cable,beginner
+overhead_triceps_extension,Dumbbell Overhead Triceps Extension,triceps,triceps,dumbbell,beginner
+close_grip_push_up,Close-Grip Push-Up,triceps,triceps,bodyweight,intermediate
+wall_triceps_pushup,Wall Triceps Push-Up,triceps,triceps,bodyweight,beginner
+plank,Plank,core,core,bodyweight,beginner
+dead_bug,Dead Bug,core,core,bodyweight,beginner
+bird_dog,Bird Dog,core,core,bodyweight,beginner
+reverse_crunch,Reverse Crunch,core,core,bodyweight,beginner
+cable_crunch,Cable Crunch,core,core,cable,beginner
+standing_calf_raise,Standing Calf Raise,calves,calves,bodyweight,beginner
+dumbbell_calf_raise,Dumbbell Calf Raise,calves,calves,dumbbell,beginner
+calf_raise_machine,Calf Raise Machine,calves,calves,machine,beginner
