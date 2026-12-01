@@ -1,24 +1,44 @@
 import { useState } from "react";
 import { Image, KeyboardAvoidingView, Platform, Pressable, ScrollView, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useRouter } from "expo-router";
 import AppText from "../components/AppText";
 import AppInput from "../components/AppInput";
 import { useScale } from "../components/PhoneFrame";
 import { BORDER, CARD_WIDTH, CONTROL_HEIGHT, ICON, RADIUS, SPACE, LOGO } from "../constants/layout";
+import { supabase } from "../lib/supabase";
 
 const PRIMARY_BUTTON_WIDTH = 230;
 const SOCIAL_BUTTON_WIDTH = 300;
 
 export default function Login() {
   const s = useScale();
-  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const handleSignIn = () => {
-    // TODO: call the backend, then router.replace("/home") once the tabs exist
-    console.log("sign in", email);
+  const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const handleSignIn = async () => {
+    if (!email.trim() || !password) {
+      setMessage("Enter your email and password.");
+      return;
+    }
+
+    setLoading(true);
+    setMessage("");
+
+    try {
+      const { error } = await supabase.auth.signInWithPassword({
+        email: email.trim(),
+        password,
+      });
+
+      setMessage(error ? error.message : "Signed in successfully.");
+    } catch {
+      setMessage("Could not reach Supabase. Try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -80,12 +100,13 @@ export default function Login() {
               autoComplete="password"
             />
 
-            <Pressable onPress={() => {}} style={{ alignSelf: "flex-end", marginTop: s(SPACE.s) }}>
+            <Pressable onPress={() => { }} style={{ alignSelf: "flex-end", marginTop: s(SPACE.s) }}>
               <AppText className="text-small text-mint-dark">Forgot Password?</AppText>
             </Pressable>
 
             <Pressable
               onPress={handleSignIn}
+              disabled={loading}
               className="items-center justify-center self-center bg-mint-dark active:opacity-80"
               style={{
                 width: s(PRIMARY_BUTTON_WIDTH),
@@ -96,6 +117,7 @@ export default function Login() {
             >
               <AppText className="font-nunito-bold text-body text-white">Sign In</AppText>
             </Pressable>
+            {message ? <AppText className="mt-2 text-center">{message}</AppText> : null}
           </View>
 
           {/* Divider with lines on both sides */}
@@ -122,7 +144,7 @@ function SocialButton({ label, icon }: { label: string; icon: number }) {
   const s = useScale();
   return (
     <Pressable
-      onPress={() => {}}
+      onPress={() => { }}
       className="flex-row items-center justify-center border-stone-light bg-white active:opacity-80"
       style={{
         width: s(SOCIAL_BUTTON_WIDTH),
