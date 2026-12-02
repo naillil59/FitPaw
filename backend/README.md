@@ -1,14 +1,21 @@
 # FitPaw Backend (FastAPI)
 
-Generates a weekly workout plan from the user's goal.
+Generates a weekly workout plan from the user's goal. Everything is in one file, [main.py](main.py).
 
-`POST /workouts/generate` (requires `Authorization: Bearer <Supabase access token>`):
-1. Reads the user's `Fitness` row (goal, equipment, workouts per week, activity level).
-2. Sends the mapped profile to the ML service (`POST {ML_SERVICE_URL}/generate-workout`).
-3. Stores the plan in Supabase, overwriting the user's previous plan.
-4. Returns the 7-day plan plus `plan_id`.
+```
+app ── POST /plan/generate ──▶ backend ── POST /generate-workout ──▶ ML service
+app ◀──── plan + plan_id ───── (stored in Supabase first) ◀──────── 7-day plan
+```
 
-`GET /workouts/current` returns the stored plan, rebuilt from the database. The mobile app uses the same two handlers under `/plan/generate` and `/plan/current`. `GET /health` is a liveness check.
+## Routes
+
+- `POST /plan/generate` (requires `Authorization: Bearer <Supabase access token>`):
+  1. Reads the user's `Fitness` row (goal, equipment, workouts per week, activity level).
+  2. Sends the mapped profile to the ML service (`POST {ML_SERVICE_URL}/generate-workout`).
+  3. Stores the plan in Supabase, overwriting the user's previous plan.
+  4. Returns the 7-day plan plus `plan_id`. Optional query: `?week_start=YYYY-MM-DD` (a Monday).
+- `GET /plan/current`: the stored plan, rebuilt from the database.
+- `GET /health`: liveness check.
 
 ## Setup
 
@@ -17,20 +24,11 @@ Generates a weekly workout plan from the user's goal.
 3. Run:
    ```bash
    pip install -r requirements.txt
-   uvicorn app.main:app --port 8001
+   uvicorn main:app --port 8001
    ```
    or `docker build -t fitpaw-backend . && docker run --env-file .env -p 8001:8001 fitpaw-backend`.
 
 The ML service (`machine-learning/api.py`) must be reachable at `ML_SERVICE_URL`. It has no authentication, so keep it on a private network.
-
-## Tests
-
-```bash
-pip install -r requirements-dev.txt
-python -m pytest -q
-```
-
-No network, Supabase or ML service is needed. Supabase and the ML call are mocked.
 
 ## How the data maps
 
@@ -39,8 +37,8 @@ No network, Supabase or ML service is needed. Supabase and the ML call are mocke
 | goal | `Fitness."Goals"`: first recognised item of the comma-separated list; unknown becomes `general_fitness` |
 | equipment | `Fitness.equipment`: `none` → bodyweight, `free_weights` → dumbbells, `machines` → full_gym |
 | days_per_week | `Fitness.workouts_per_week` (default 3, capped at 6) |
-| experience | derived from `Fitness."Activity Level"` (≤2 beginner, 3 intermediate, ≥4 advanced) |
-| session_minutes | `DEFAULT_SESSION_MINUTES` (not stored in the schema) |
+| experience | from `Fitness."Activity Level"` (≤2 beginner, 3 intermediate, ≥4 advanced) |
+| session_minutes | fixed at 45 (not stored in the schema) |
 
 **What a generate writes**
 1. Each exercise is found or created by name in `Upper`, `Lower`, `Core` or `Cardio` (chest/back/shoulders/biceps/triceps → Upper; legs/glutes_hamstrings/calves → Lower; core → Core; cardio/mobility/other → Cardio).
@@ -52,16 +50,5 @@ No network, Supabase or ML service is needed. Supabase and the ML call are mocke
 
 ## Known limits
 
-- `GET /workouts/current` rebuilds the plan from the tables, which don't store `focus`, `estimated_minutes` or `exercise_id`. These are derived: focus from the plan name, `exercise_id` from the exercise name, and minutes as sets x 3 (an approximation). `POST .../generate` returns the generator's exact values.
+- `GET /plan/current` rebuilds the plan from the tables, which don't store `focus`, `estimated_minutes` or `exercise_id`. These are derived: focus from the plan name, `exercise_id` from the exercise name, minutes as sets x 3 (an approximation). `POST /plan/generate` returns the generator's exact values.
 - The service key bypasses row-level security, so the backend's token check is the access control.
-w in each of `Monday`..`Sunday` |
-
-**Setup required (once):** run [sql/001_exercises_join.sql](sql/001_exercises_join.sql) in the Supabase SQL editor. It turns `Exercises` into a join table, because the original foreign keys (one `id` tied to all seven day tables) allowed at most one row per plan.
-
-**What a generate writes**
-1. Finds or creates each exercise in `Upper`, `Lower`, `Core` or `Cardio` by name (chest/back/shoulders/biceps/triceps → Upper; legs/glutes_hamstrings/calves → Lower; core → Core; cardio/mobility/other → Cardio).
-2. Overwrites the user's plan: deletes the old `Exercises` and day rows, then points `Workout` at 7 new day ids (first generate inserts `Workout` instead).
-3. Writes one row per day in `Monday`..`Sunday` (a `reps`/`sets`/`rest` summary).
-4. Writes one `Exercises` row per exercise: `plan_id` (Workout), `day`, `day_wout_id` (the day's id), `position`, `sets`, `reps`, and exactly one of `upper_id`/`lower_id`/`core_id`/`cardio_id`.
-
-The full plan JSON is also cached on disk and used by `GET /workouts/current`, because plan dates and split are not stored in the tables. `Monday` links via `id`; the other day tables link via `wout_id`.
