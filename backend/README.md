@@ -23,15 +23,6 @@ Generates a weekly workout plan from the user's goal.
 
 The ML service (`machine-learning/api.py`) must be reachable at `ML_SERVICE_URL`. It has no authentication, so keep it on a private network.
 
-## Tests
-
-```bash
-pip install -r requirements-dev.txt
-python -m pytest -q
-```
-
-No network, Supabase or ML service is needed. Supabase and the ML call are mocked.
-
 ## How the data maps
 
 | Need | Source |
