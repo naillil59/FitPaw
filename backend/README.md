@@ -8,7 +8,7 @@ Generates a weekly workout plan from the user's goal.
 3. Stores the plan in Supabase, overwriting the user's previous plan.
 4. Returns the 7-day plan plus `plan_id`.
 
-`GET /workouts/current` returns the stored plan, rebuilt from the database. `GET /health` is a liveness check.
+`GET /workouts/current` returns the stored plan, rebuilt from the database. The mobile app uses the same two handlers under `/plan/generate` and `/plan/current`. `GET /health` is a liveness check.
 
 ## Setup
 
@@ -22,6 +22,15 @@ Generates a weekly workout plan from the user's goal.
    or `docker build -t fitpaw-backend . && docker run --env-file .env -p 8001:8001 fitpaw-backend`.
 
 The ML service (`machine-learning/api.py`) must be reachable at `ML_SERVICE_URL`. It has no authentication, so keep it on a private network.
+
+## Tests
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest -q
+```
+
+No network, Supabase or ML service is needed. Supabase and the ML call are mocked.
 
 ## How the data maps
 
@@ -43,7 +52,7 @@ The ML service (`machine-learning/api.py`) must be reachable at `ML_SERVICE_URL`
 
 ## Known limits
 
-- `GET /workouts/current` rebuilds the plan from the tables, which don't store `focus`, `estimated_minutes` or `exercise_id`.
+- `GET /workouts/current` rebuilds the plan from the tables, which don't store `focus`, `estimated_minutes` or `exercise_id`. These are derived: focus from the plan name, `exercise_id` from the exercise name, and minutes as sets x 3 (an approximation). `POST .../generate` returns the generator's exact values.
 - The service key bypasses row-level security, so the backend's token check is the access control.
 w in each of `Monday`..`Sunday` |
 

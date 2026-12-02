@@ -1,5 +1,6 @@
 """Persistence: reads `Fitness`; writes `Workout`, the day tables, `Exercises` and the
 Upper/Lower/Core/Cardio catalog through Supabase's REST API (service key, server only)."""
+import re
 import uuid
 from datetime import date, timedelta
 from typing import Any, Protocol
@@ -12,6 +13,7 @@ from .mapping import catalog_row, exercise_category, summarize_day
 
 DAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
 CATEGORIES = ("Upper", "Lower", "Core", "Cardio")
+MINUTES_PER_SET = 3  # estimated_minutes is not stored; the generator budgets about 3 min per set
 
 
 class Repository(Protocol):
@@ -128,15 +130,21 @@ class SupabaseRepository:
             exercises = []
             for r in (r for r in rows if r["day"] == d):
                 cat = next((r[c] for c in CATEGORIES if r.get(c)), {})
+                name = cat.get("name") or ""
+                sets = r["sets"] or 0
                 exercises.append({
-                    "name": cat.get("name"), "muscle_group": cat.get("musc_wked"),
+                    "exercise_id": re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_"),
+                    "name": name, "muscle_group": cat.get("musc_wked"),
                     "equipment": [e.strip() for e in (cat.get("equipment") or "").split(",") if e.strip()],
                     "sets": r["sets"], "reps": r["reps"],
+                    "estimated_minutes": sets * MINUTES_PER_SET,  # not stored; approximation
                 })
             days.append({
                 "date": (monday + timedelta(days=i)).isoformat() if monday else None,
                 "day": d.capitalize(),
                 "type": "workout" if exercises else "rest",
+                "focus": (split or "full_body") if exercises else "rest",
+                "estimated_minutes": sum(e["estimated_minutes"] for e in exercises),
                 "exercises": exercises,
             })
         return {

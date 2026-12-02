@@ -6,9 +6,12 @@ from .ml_client import request_workout
 from .repository import Repository, get_repository
 
 router = APIRouter(prefix="/workouts", tags=["workouts"])
+# The mobile app calls /plan/*; serve the same handlers there.
+plan_router = APIRouter(prefix="/plan", tags=["plan"])
 
 
 @router.post("/generate")
+@plan_router.post("/generate")
 def generate(
     week_start: str | None = Query(default=None, description="Monday YYYY-MM-DD; defaults to current week"),
     user_id: str = Depends(get_current_user_id),
@@ -24,6 +27,7 @@ def generate(
 
 
 @router.get("/current")
+@plan_router.get("/current")
 def current(user_id: str = Depends(get_current_user_id), repo: Repository = Depends(get_repository)):
     plan = repo.get_plan(user_id)
     if plan is None:
