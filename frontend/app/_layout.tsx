@@ -9,6 +9,7 @@ import {
 } from "@expo-google-fonts/nunito";
 import PhoneFrame from "../components/PhoneFrame";
 import { OnboardingProvider } from "../components/OnboardingContext";
+import { PlanProvider } from "../components/PlanContext";
 
 
 SplashScreen.preventAutoHideAsync();
@@ -28,7 +29,9 @@ export default function RootLayout() {
   return (
     <PhoneFrame>
       <OnboardingProvider>
-        <Stack screenOptions={{ headerShown: false }} />
+        <PlanProvider>
+          <Stack screenOptions={{ headerShown: false }} />
+        </PlanProvider>
       </OnboardingProvider>
     </PhoneFrame>
   );

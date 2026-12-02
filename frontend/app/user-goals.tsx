@@ -13,11 +13,11 @@ import BackButton from "../components/BackButton";
 
 const GOALS = [
     { label: "Build Muscle", value: "build_muscle" },
-    { label: "Weight Loss", value: "weight_loss" },
-    { label: "Stay Healthy", value: "stay_healthy" },
+    { label: "Weight Loss", value: "lose_fat" },
+    { label: "Stay Healthy", value: "general_fitness" },
     { label: "Tone Up", value: "tone_up" },
-    { label: "Get Stronger", value: "get_stronger" },
-    { label: "Endurance", value: "endurance" },
+    { label: "Get Stronger", value: "build_strength" },
+    { label: "Endurance", value: "improve_endurance" },
 ];
 const FOCUS = [
     { label: "Core", value: "core" },

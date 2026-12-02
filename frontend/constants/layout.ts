@@ -9,3 +9,6 @@ export const LOGO = { width: 300, height: 100 };
 export const PRIMARY_BUTTON_WIDTH = 230;
 export const SOCIAL_BUTTON_WIDTH = 300;
 export const CHIP_HEIGHT = 36;
+export const ROW_HEIGHT = 40;
+export const CALENDAR_HEIGHT = 230;
+export const MASCOT_SIZE = 72;
