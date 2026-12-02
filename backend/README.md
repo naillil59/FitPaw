@@ -19,7 +19,7 @@ app ◀──── plan + plan_id ───── (stored in Supabase first) �
 
 ## Setup
 
-1. Run [sql/001_exercises_join.sql](sql/001_exercises_join.sql) once in the Supabase SQL editor. It turns `Exercises` into a join table so a day can have many exercises.
+1. The Supabase `Exercises` table must already be a join table (own `id`, plus `plan_id`, `day`, `day_wout_id`, `position`, `sets`, `reps` and one of `upper_id`/`lower_id`/`core_id`/`cardio_id` per row). This is already applied to the project.
 2. `cp .env.example .env` and fill in `SUPABASE_URL`, `SUPABASE_SERVICE_KEY` (secret / service_role key, server only), `ML_SERVICE_URL` and `CORS_ORIGINS`.
 3. Run:
    ```bash
